@@ -1,0 +1,56 @@
+[
+  {
+    "01_basic_positioning": {
+      "doc_id": "YE-2026-HBM",
+      "source_file": "mock_test_slide.pptx",
+      "source_link": "http://internal-server/pfa/ye-2026-hbm.pdf",
+      "owner": "Daniel (Yield Enhancement Section)"
+    },
+    "02_engineering_category": {
+      "tech": "16nm",
+      "product": "N/A",
+      "step": "Metal Etch",
+      "tool": "N/A",
+      "chamber": "N/A"
+    },
+    "03_issue_description": {
+      "issue_type": "N/A",
+      "fail_cat": "N/A",
+      "symptom": "N/A",
+      "keyword": "N/A"
+    },
+    "04_analysis_results": {
+      "root_cause": "Gate oxide plasma damage and polymer bridging.",
+      "action": "Adjusted plasma power in reaction chamber A and performed wet clean.",
+      "conclusion": "Silicon gate breakdown was confirmed due to high charge buildup.",
+      "evidence": "SEM and TEM image analysis showed 20nm spacing bridge."
+    }
+  },
+  {
+    "01_basic_positioning": {
+      "doc_id": "YE-2026-HBM",
+      "source_file": "mock_test_slide.pptx",
+      "source_link": "http://internal-server/pfa/ye-2026-hbm.pdf",
+      "owner": "Daniel (Yield Enhancement Section)"
+    },
+    "02_engineering_category": {
+      "tech": "16nm",
+      "product": "N/A",
+      "step": "Metal Etch",
+      "tool": "N/A",
+      "chamber": "N/A"
+    },
+    "03_issue_description": {
+      "issue_type": "N/A",
+      "fail_cat": "N/A",
+      "symptom": "N/A",
+      "keyword": "N/A"
+    },
+    "04_analysis_results": {
+      "root_cause": "Gate oxide plasma damage and polymer bridging.",
+      "action": "Adjusted plasma power in reaction chamber A and performed wet clean.",
+      "conclusion": "Silicon gate breakdown was confirmed due to high charge buildup.",
+      "evidence": "SEM and TEM image analysis showed 20nm spacing bridge."
+    }
+  }
+]

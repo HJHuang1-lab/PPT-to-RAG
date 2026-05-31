@@ -1,0 +1,27 @@
+{
+  "01_basic_positioning": {
+    "doc_id": ["doc id", "document id", "文件編號", "報告編號", "doc_id"],
+    "source_file": ["source file", "source_file", "來源檔案", "檔案名稱", "file name"],
+    "source_link": ["source link", "source_link", "來源連結", "文件路徑", "link"],
+    "owner": ["owner", "author", "報告人", "撰寫者", "責任人", "engineer"]
+  },
+  "02_engineering_category": {
+    "tech": ["technology", "tech", "node", "製程技術", "技術節點", "製程"],
+    "product": ["product", "device", "part name", "產品名稱", "產品", "part_number"],
+    "step": ["step", "station", "operation", "製程站點", "步驟", "製程步驟", "站點"],
+    "tool": ["tool", "equipment", "eqp", "機台", "生產設備", "設備"],
+    "chamber": ["chamber", "chm", "腔體", "反應腔", "腔"]
+  },
+  "03_issue_description": {
+    "issue_type": ["issue type", "issue_type", "問題類型", "異常類型", "問題分類"],
+    "fail_cat": ["failure category", "fail cat", "fail_cat", "不良類別", "失效類別", "缺陷類別"],
+    "symptom": ["symptom", "defect signature", "signature", "異常特徵", "症狀", "異常症狀", "電性偏移"],
+    "keyword": ["keyword", "keywords", "tag", "tags", "關鍵字", "標籤"]
+  },
+  "04_analysis_results": {
+    "root_cause": ["root cause", "root_cause", "fail mode", "failure mode", "真因", "失效真因", "主因", "原因分析"],
+    "action": ["action", "corrective action", "containment", "改善對策", "對策", "採取行動", "行動方案"],
+    "conclusion": ["conclusion", "summary", "final decision", "結論", "總結", "判定結果", "核心摘要"],
+    "evidence": ["evidence", "pfa", "tem", "sem", "eds", "fib", "證據數據", "影像分析", "驗證數據", "分析結果"]
+  }
+}
