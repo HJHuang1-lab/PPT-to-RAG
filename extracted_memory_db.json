@@ -8,13 +8,13 @@
     },
     "02_engineering_category": {
       "tech": "16nm",
-      "product": "N/A",
+      "product": "HBM-2E",
       "step": "Metal Etch",
       "tool": "N/A",
       "chamber": "N/A"
     },
     "03_issue_description": {
-      "issue_type": "N/A",
+      "issue_type": "WAT Anomaly (Inferred)",
       "fail_cat": "N/A",
       "symptom": "N/A",
       "keyword": "N/A"
@@ -24,7 +24,8 @@
       "action": "Adjusted plasma power in reaction chamber A and performed wet clean.",
       "conclusion": "Silicon gate breakdown was confirmed due to high charge buildup.",
       "evidence": "SEM and TEM image analysis showed 20nm spacing bridge."
-    }
+    },
+    "verification_status": "Approved"
   },
   {
     "01_basic_positioning": {
