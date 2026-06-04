@@ -17,6 +17,24 @@ try:
 except AttributeError:
     pass
 
+def load_env(env_path=".env"):
+    """Loads environment variables from .env file manually without external dependencies."""
+    if os.path.exists(env_path):
+        try:
+            with open(env_path, "r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith("#") and "=" in line:
+                        k, v = line.split("=", 1)
+                        # Strip optional quotes
+                        v = v.strip().strip('"').strip("'")
+                        os.environ[k.strip()] = v
+        except Exception as e:
+            print(f"⚠️ [Loader] Failed to read .env file: {e}")
+
+# Load environment variables on import
+load_env()
+
 ONTOLOGY_PATH = "mapping_ontology.json"
 
 class SlideSemanticAligner:

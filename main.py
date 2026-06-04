@@ -29,6 +29,36 @@ COLOR_RED = '\033[91m'
 COLOR_BOLD = '\033[1m'
 COLOR_RESET = '\033[0m'
 
+def convert_ppt_to_pptx(ppt_path: str) -> str:
+    """
+    Attempts to convert a .ppt file to .pptx using PowerPoint COM interface on Windows.
+    """
+    abs_ppt_path = os.path.abspath(ppt_path)
+    abs_pptx_path = abs_ppt_path + "x"
+    
+    print(f"💡 偵測到舊版 .ppt 格式：'{os.path.basename(ppt_path)}'")
+    print(f"🔄 正在嘗試啟動 PowerPoint 進行自動轉換為 .pptx...")
+    
+    try:
+        import win32com.client
+        import pythoncom
+        
+        pythoncom.CoInitialize()
+        powerpoint = win32com.client.DispatchEx("PowerPoint.Application")
+        # Open PPT file windowless in read-only mode
+        pres = powerpoint.Presentations.Open(abs_ppt_path, WithWindow=False)
+        pres.SaveAs(abs_pptx_path, 24)  # 24 is ppSaveAsDefault (.pptx)
+        pres.Close()
+        powerpoint.Quit()
+        
+        print(f"🟢 自動轉換成功！新檔案已儲存於：'{abs_pptx_path}'")
+        return abs_pptx_path
+    except Exception as e:
+        print(f"\n❌ 自動轉換失敗: {e}")
+        print(f"📢 說明: 系統底層的 python-pptx 解析庫「僅支援」Office 2007 之後的 .pptx 格式，不支援舊版 .ppt 格式。")
+        print(f"💡 解決方案: 請開啟您的 PowerPoint 軟體，手動將該檔案開啟並「另存新檔」為 .pptx 格式，再使用新檔案進行編譯。")
+        raise ValueError(f"不支援的舊型 .ppt 格式且自動轉換失敗。請手動另存為 .pptx 後再執行。")
+
 def run_pipeline(pptx_path: str):
     """
     Executes the PPT to RAG four-step compilation workflow.
@@ -42,6 +72,14 @@ def run_pipeline(pptx_path: str):
         print(f"❌ {COLOR_RED}Error: Presentation file not found at '{pptx_path}'{COLOR_RESET}")
         sys.exit(1)
         
+    # Automatically convert .ppt to .pptx if needed
+    if pptx_path.lower().endswith(".ppt"):
+        try:
+            pptx_path = convert_ppt_to_pptx(pptx_path)
+        except Exception as e:
+            print(f"❌ {COLOR_RED}Step 1 Conversion failed: {e}{COLOR_RESET}")
+            sys.exit(1)
+            
     filename = os.path.basename(pptx_path)
     
     # ─── STEP 1: Format Extraction ───
